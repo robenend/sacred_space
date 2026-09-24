@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["sacred_space"]
+}
+
+model JournalEntry {
+  id        String   @id @default(cuid())
+  prayerId  String
+  date      String
+  content   String
+  stageId   String?
+  createdAt DateTime @default(now())
+
+  @@schema("sacred_space")
+}
+
+model Course {
+  id        String   @id @default(cuid())
+  title     String
+  createdAt DateTime @default(now())
+
+  lessons Lesson[]
+
+  @@schema("sacred_space")
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  courseId  String
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@schema("sacred_space")
+}
+
+model UserProfile {
+  id                    String  @id @default(cuid())
+  email                 String  @unique
+  passwordHash          String
+  name                  String  @default("Friend")
+  streak                Int     @default(3)
+  totalSessions         Int     @default(12)
+  preferredReminderTime String? @default("07:00")
+  createdAt             DateTime @default(now())
+
+  @@schema("sacred_space")
+}

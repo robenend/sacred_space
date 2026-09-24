@@ -1,0 +1,22 @@
+{
+  "name": "sacred-space",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "api": "pnpm --filter api start:dev",
+    "mobile": "pnpm --filter mobile start",
+    "web": "pnpm --filter web dev",
+    "dev": "concurrently -n api,web -c blue,green \"pnpm api\" \"pnpm web\"",
+    "build:api": "pnpm --filter api build",
+    "build:web": "pnpm --filter web build",
+    "install:all": "pnpm install",
+    "db:push": "pnpm --filter api db:push"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "1.23.1",
+    "mobile": "^0.0.1"
+  }
+}
